@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SafeWebLK Quick Start</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 600px;
+            text-align: center;
+        }
+        .btn {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 14px;
+        }
+        .btn:hover { background: #45a049; }
+        .step {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            text-align: left;
+        }
+        code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 SafeWebLK Server Startup</h1>
+        
+        <div id="status">🔴 Checking server status...</div>
+        
+        <div class="step">
+            <h3>🚀 Quick Start</h3>
+            <button class="btn" onclick="downloadStarter()">📥 Download Server Starter</button>
+            <p><small>Downloads a batch file to start your SafeWebLK server</small></p>
+        </div>
+        
+        <div class="step">
+            <h3>📍 Manual Method</h3>
+            <ol>
+                <li>Find your SafeWebLK folder</li>
+                <li>Double-click <code>start_safeweb.bat</code></li>
+                <li>Wait for "Flask server" message</li>
+            </ol>
+        </div>
+        
+        <button class="btn" onclick="checkServer()">🔄 Check Status</button>
+        <button class="btn" onclick="window.close()">✖ Close</button>
+    </div>
+
+    <script>
+        async function checkServer() {
+            try {
+                const response = await fetch('http://127.0.0.1:5000/health', {timeout: 3000});
+                if (response.ok) {
+                    document.getElementById('status').innerHTML = '🟢 Server Online!';
+                    document.getElementById('status').style.color = 'green';
+                } else {
+                    throw new Error('Server offline');
+                }
+            } catch (e) {
+                document.getElementById('status').innerHTML = '🔴 Server Offline';
+                document.getElementById('status').style.color = 'red';
+            }
+        }
+        
+        function downloadStarter() {
+            const content = `@echo off
+echo SafeWebLK Server Starter
+echo Searching for SafeWebLK installation...
+
+if exist "start_safeweb.bat" (
+    call start_safeweb.bat
+) else if exist "backend\\\\app.py" (
+    cd backend && python app.py
+) else (
+    echo Error: SafeWebLK files not found
+    echo Please place this file in your SafeWebLK folder
+    pause
+)`;
+            
+            const blob = new Blob([content], {type: 'text/plain'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'start_safeweb_server.bat';
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            alert('✅ Starter downloaded! Check Downloads folder and run it in your SafeWebLK directory.');
+        }
+        
+        checkServer();
+        setInterval(checkServer, 5000);
+    </script>
+</body>
+</html>

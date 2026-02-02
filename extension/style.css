@@ -1,0 +1,668 @@
+/* SafeWebLK Extension - Ultra Modern Security Design */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 420px;
+    min-height: 580px;
+    font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(145deg, #667eea 0%, #764ba2 35%, #f093fb 100%);
+    color: #2d3748;
+    overflow-x: hidden;
+    position: relative;
+    border-radius: 16px;
+}
+
+/* Animated Background with Glassmorphism */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+    animation: floatGlow 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes floatGlow {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg);
+        opacity: 1;
+    }
+    50% { 
+        transform: translateY(-15px) rotate(2deg);
+        opacity: 0.8;
+    }
+}
+
+/* Header Section - Glassmorphism Style */
+.header {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 24px;
+    text-align: center;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+    text-shadow: 0 4px 8px rgba(79, 172, 254, 0.3);
+    letter-spacing: -0.5px;
+}
+
+.tagline {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    letter-spacing: 0.3px;
+}
+
+/* Main Container - Modern Glassmorphism */
+.container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(25px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin: 0;
+    padding: 28px;
+    border-radius: 0 0 20px 20px;
+    position: relative;
+    z-index: 5;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Modern Security Badge */
+.security-badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: linear-gradient(135deg, #00c851, #00ff88);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 
+        0 4px 15px rgba(0, 200, 81, 0.3),
+        0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    animation: securePulse 2s infinite;
+}
+
+@keyframes securePulse {
+    0% { transform: scale(1); box-shadow: 0 4px 15px rgba(0, 200, 81, 0.3); }
+    50% { transform: scale(1.05); box-shadow: 0 6px 20px rgba(0, 200, 81, 0.5); }
+    100% { transform: scale(1); box-shadow: 0 4px 15px rgba(0, 200, 81, 0.3); }
+}
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.5s forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Main Content */
+.container {
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(15px);
+    margin: 0;
+    position: relative;
+    z-index: 2;
+}
+
+/* Ultra Modern Button Design */
+#checkBtn {
+    width: 100%;
+    padding: 18px 32px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 8px 25px rgba(79, 172, 254, 0.4),
+        0 4px 12px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+#checkBtn:hover:not(:disabled) {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 
+        0 15px 40px rgba(79, 172, 254, 0.5),
+        0 8px 20px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+#checkBtn:active {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 8px 20px rgba(79, 172, 254, 0.4);
+}
+
+#checkBtn:disabled {
+    background: linear-gradient(135deg, #a0a0a0, #808080);
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#checkBtn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+#checkBtn:hover:not(:disabled)::before {
+    left: 100%;
+}
+
+/* Ultra Modern Results Section */
+#result {
+    margin-top: 24px;
+    padding: 28px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(25px) saturate(180%);
+    box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-height: 140px;
+    font-size: 15px;
+    line-height: 1.7;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: pre-wrap;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    color: rgba(45, 55, 72, 0.9);
+}
+
+#result::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4facfe, #00f2fe, #4facfe);
+    background-size: 200% 100%;
+    animation: resultGradientFlow 4s ease-in-out infinite;
+    border-radius: 20px 20px 0 0;
+}
+
+@keyframes resultGradientFlow {
+    0%, 100% { background-position: 0% 50%; opacity: 0.6; }
+    50% { background-position: 100% 50%; opacity: 1; }
+}
+
+#result:empty::before {
+    content: "🔍 Click 'Analyze Website' to check this page for phishing threats";
+    color: rgba(255, 255, 255, 0.8);
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    text-align: center;
+    animation: breatheGlow 4s ease-in-out infinite;
+    font-weight: 500;
+    font-size: 14px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes breatheGlow {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.02); }
+}
+
+/* Modern Risk Level Indicators */
+.risk-low {
+    background: rgba(72, 187, 120, 0.2) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 2px solid rgba(72, 187, 120, 0.4) !important;
+    color: #1a365d !important;
+    box-shadow: 
+        0 8px 25px rgba(72, 187, 120, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    animation: successGlow 0.8s ease-out;
+}
+
+.risk-low::before {
+    background: linear-gradient(90deg, #48bb78, #68d391, #48bb78) !important;
+}
+
+.risk-medium {
+    background: rgba(237, 137, 54, 0.2) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 2px solid rgba(237, 137, 54, 0.4) !important;
+    color: #744210 !important;
+    box-shadow: 
+        0 8px 25px rgba(237, 137, 54, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    animation: warningPulse 0.8s ease-out;
+}
+
+.risk-medium::before {
+    background: linear-gradient(90deg, #ed8936, #f6ad55, #ed8936) !important;
+}
+
+.risk-high {
+    background: rgba(245, 101, 101, 0.2) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 2px solid rgba(245, 101, 101, 0.4) !important;
+    color: #742a2a !important;
+    box-shadow: 
+        0 8px 25px rgba(245, 101, 101, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    animation: dangerShake 0.8s ease-out;
+}
+
+.risk-high::before {
+    background: linear-gradient(90deg, #f56565, #fc8181, #f56565) !important;
+}
+
+@keyframes successGlow {
+    0% { 
+        transform: scale(0.95); 
+        opacity: 0.8; 
+        box-shadow: 0 4px 15px rgba(72, 187, 120, 0.2);
+    }
+    50% { 
+        transform: scale(1.03); 
+        opacity: 1; 
+        box-shadow: 0 12px 35px rgba(72, 187, 120, 0.4);
+    }
+    100% { 
+        transform: scale(1); 
+        opacity: 1; 
+        box-shadow: 0 8px 25px rgba(72, 187, 120, 0.3);
+    }
+}
+
+@keyframes warningPulse {
+    0%, 100% { 
+        transform: scale(1); 
+        box-shadow: 0 8px 25px rgba(237, 137, 54, 0.3);
+    }
+    50% { 
+        transform: scale(1.02); 
+        box-shadow: 0 12px 30px rgba(237, 137, 54, 0.4);
+    }
+}
+
+@keyframes dangerShake {
+    0%, 100% { 
+        transform: translateX(0) scale(1); 
+        box-shadow: 0 8px 25px rgba(245, 101, 101, 0.3);
+    }
+    25% { 
+        transform: translateX(-3px) scale(1.01); 
+        box-shadow: 0 10px 30px rgba(245, 101, 101, 0.4);
+    }
+    75% { 
+        transform: translateX(3px) scale(1.01); 
+        box-shadow: 0 10px 30px rgba(245, 101, 101, 0.4);
+    }
+}
+
+/* Modern Loading Animation */
+.loading {
+    display: none;
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 20px;
+}
+
+.loading.active {
+    display: block;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 20px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid #4facfe;
+    border-radius: 50%;
+    animation: modernSpin 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+}
+
+@keyframes modernSpin {
+    0% { 
+        transform: rotate(0deg) scale(1);
+        border-top-color: #4facfe;
+    }
+    50% { 
+        transform: rotate(180deg) scale(1.1);
+        border-top-color: #00f2fe;
+    }
+    100% { 
+        transform: rotate(360deg) scale(1);
+        border-top-color: #4facfe;
+    }
+}
+
+.loading div:last-child {
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+    font-size: 15px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+}
+
+/* Status Icons */
+.status-icon {
+    font-size: 20px;
+    margin-right: 10px;
+    vertical-align: middle;
+    animation: iconBounce 0.6s ease-out;
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(0.9); }
+    75% { transform: scale(1.1); }
+}
+
+/* Footer */
+.footer {
+    padding: 15px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.8);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 350px) {
+    body {
+        width: 320px;
+    }
+    
+    .container {
+        padding: 20px;
+    }
+    
+    #checkBtn {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+/* Security Badge */
+.security-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 3;
+    animation: badgeGlow 3s ease-in-out infinite;
+}
+
+@keyframes badgeGlow {
+    0%, 100% { box-shadow: 0 0 5px rgba(255, 255, 255, 0.3); }
+    50% { box-shadow: 0 0 15px rgba(255, 255, 255, 0.5); }
+}
+
+/* Tooltip Styles */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 200px;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    text-align: center;
+    border-radius: 8px;
+    padding: 8px;
+    position: absolute;
+    z-index: 1000;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -100px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    font-size: 12px;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: normal;
+    backdrop-filter: blur(10px);
+}
+
+.tooltip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.9) transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(-5px);
+}
+
+/* Additional Visual Enhancements */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+    background-size: 200% 100%;
+    animation: gradientShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Server Status Styling */
+.server-status {
+    text-align: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: fadeIn 0.5s ease-in;
+}
+
+.server-status code {
+    background: #e9ecef;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 11px;
+    color: #495057;
+}
+
+/* Ultra Modern Server Control Buttons */
+.server-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.server-btn {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.server-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+.server-btn:hover::before {
+    left: 100%;
+}
+
+.start-btn {
+    background: linear-gradient(135deg, #10ac84, #00d2d3);
+    color: white;
+    box-shadow: 
+        0 6px 20px rgba(16, 172, 132, 0.4),
+        0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.start-btn:hover {
+    background: linear-gradient(135deg, #0fb378, #00bcd4);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 
+        0 10px 30px rgba(16, 172, 132, 0.5),
+        0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.folder-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 
+        0 6px 20px rgba(102, 126, 234, 0.4),
+        0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.folder-btn:hover {
+    background: linear-gradient(135deg, #5a6fd8, #6a419a);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 
+        0 10px 30px rgba(102, 126, 234, 0.5),
+        0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Analysis Results Styling */
+.analysis-header {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.analysis-header .status-icon {
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.analysis-header button {
+    transition: all 0.2s ease;
+}
+
+.analysis-header button:hover {
+    background: #c82333 !important;
+    transform: scale(1.05);
+}

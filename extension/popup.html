@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SafeWebLK - Phishing Protection</title>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <!-- Security Badge -->
+    <div class="security-badge">🛡️ SECURE</div>
+    
+    <!-- Header Section -->
+    <div class="header">
+        <div class="logo">🔒 SafeWebLK</div>
+        <div class="tagline">Advanced Phishing Protection</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Server Control Buttons -->
+        <div id="serverControls" class="server-controls" style="display: none;">
+            <button id="startServerBtn" class="server-btn start-btn">
+                🚀 Start Server
+            </button>
+            <button id="openFolderBtn" class="server-btn folder-btn">
+                📁 Open SafeWebLK Folder
+            </button>
+        </div>
+        
+        <!-- Action Button -->
+        <button id="checkBtn" class="tooltip">
+            🔍 Analyze Website
+            <span class="tooltiptext">Check this page for phishing threats using AI analysis</span>
+        </button>
+        
+        <!-- Loading Spinner -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <div>Analyzing website security...</div>
+        </div>
+        
+        <!-- Results Display -->
+        <div id="result" class="fade-in"></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        🚀 Powered by AI & Computer Vision | v2.0
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SafeWebLK Quick Start</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header {
+            color: #2196F3;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #4CAF50;
+            text-align: left;
+        }
+        
+        .download-section {
+            background: #e3f2fd;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 8px 25px rgba(33, 150, 243, 0.4);
+        }
+        
+        code {
+            background: #f8f9fa;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e91e63;
+        }
+        
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        .status.offline {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef5350;
+        }
+        
+        .status.online {
+            background: #e8f5e8;
+            color: #2e7d32;
+            border: 1px solid #66bb6a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔒 SafeWebLK</h1>
+            <p>Quick Server Startup</p>
+        </div>
+        
+        <div id="serverStatus" class="status offline">
+            🔴 Server Status: Checking...
+        </div>
+        
+        <div class="download-section">
+            <h3>🚀 Start Server Instantly</h3>
+            <p>Click the button below to download and run the server startup file:</p>
+            <button class="btn" onclick="downloadAndRun()">
+                📥 Download & Start SafeWebLK Server
+            </button>
+        </div>
+        
+        <div class="step">
+            <h3>📍 Manual Instructions</h3>
+            <p><strong>If auto-download doesn't work:</strong></p>
+            <ol>
+                <li>Navigate to your SafeWebLK project folder</li>
+                <li>Double-click <code>start_safeweb.bat</code></li>
+                <li>Wait for "Flask server" message</li>
+                <li>Return to browser extension</li>
+            </ol>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <button class="btn btn-secondary" onclick="checkStatus()">
+                🔄 Check Server Status
+            </button>
+            <button class="btn btn-secondary" onclick="window.close()">
+                ✖ Close This Tab
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let checkInterval;
+        
+        async function checkServerStatus() {
+            try {
+                const response = await fetch('http://127.0.0.1:5000/health', {
+                    method: 'GET',
+                    signal: AbortSignal.timeout(3000)
+                });
+                
+                if (response.ok) {
+                    document.getElementById('serverStatus').className = 'status online';
+                    document.getElementById('serverStatus').innerHTML = '🟢 Server Status: Online & Ready!';
+                    return true;
+                } else {
+                    throw new Error('Server not responding');
+                }
+            } catch (error) {
+                document.getElementById('serverStatus').className = 'status offline';
+                document.getElementById('serverStatus').innerHTML = '🔴 Server Status: Offline';
+                return false;
+            }
+        }
+        
+        function downloadAndRun() {
+            // Create a batch file content
+            const batchContent = `@echo off
+echo Starting SafeWebLK Backend Server...
+cd /d "%~dp0"
+
+REM Try common SafeWebLK locations
+if exist "start_safeweb.bat" (
+    echo Found start_safeweb.bat in current directory
+    call start_safeweb.bat
+    goto :end
+)
+
+if exist "..\\start_safeweb.bat" (
+    echo Found start_safeweb.bat in parent directory
+    cd ..
+    call start_safeweb.bat
+    goto :end
+)
+
+if exist "SafeWebLK\\start_safeweb.bat" (
+    echo Found start_safeweb.bat in SafeWebLK subdirectory
+    cd SafeWebLK
+    call start_safeweb.bat
+    goto :end
+)
+
+REM Try backend directory directly
+if exist "backend\\app.py" (
+    echo Found app.py, starting Flask server directly
+    cd backend
+    python app.py
+    goto :end
+)
+
+if exist "..\\backend\\app.py" (
+    echo Found app.py in parent backend directory
+    cd ..\\backend
+    python app.py
+    goto :end
+)
+
+echo Error: Could not find SafeWebLK files
+echo Please ensure this file is in your SafeWebLK project folder
+echo Or manually run start_safeweb.bat from the SafeWebLK folder
+pause
+
+:end
+`;
+            
+            // Create and download the batch file
+            const blob = new Blob([batchContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'run_safeweb_server.bat';
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            alert('✅ Startup file downloaded!\\n\\n📁 Check your Downloads folder for "run_safeweb_server.bat"\\n🚀 Double-click it to start the server\\n\\n💡 Make sure it\\'s in your SafeWebLK project folder for best results');
+        }
+        
+        function checkStatus() {
+            checkServerStatus();
+        }
+        
+        // Auto-check server status
+        checkServerStatus();
+        checkInterval = setInterval(checkServerStatus, 5000);
+        
+        // Stop checking when page is closed
+        window.addEventListener('beforeunload', () => {
+            if (checkInterval) {
+                clearInterval(checkInterval);
+            }
+        });
+    </script>
+</body>
+</html>`;
+
+const startupBatch = `@echo off
+echo Starting SafeWebLK Backend Server...
+cd /d "%~dp0"
+
+REM Try to find and run the main startup script
+if exist "start_safeweb.bat" (
+    echo Found start_safeweb.bat - Starting server...
+    call start_safeweb.bat
+) else if exist "backend\\app.py" (
+    echo Found Flask app - Starting server directly...
+    cd backend
+    python app.py
+) else (
+    echo Error: SafeWebLK files not found in current directory
+    echo Please ensure this file is placed in your SafeWebLK project folder
+    echo.
+    echo Looking for:
+    echo - start_safeweb.bat
+    echo - backend\\app.py
+    echo.
+    pause
+)`;
+
+return 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
